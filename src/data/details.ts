@@ -8,39 +8,45 @@ export interface DetailBlock {
   link?: { label: string; href: string };
 }
 
-/** Section 3 — four blocks, same shape as the WTSFest reference. */
+/**
+ * Section 3 — four blocks, same shape as the WTSFest reference.
+ *
+ * Rewritten for the virtual format in Dec 2026. The wording of the "Where",
+ * "Ticket includes" and "Bring" blocks comes from the client's virtual-event
+ * copy doc. Lunch and coffee came off: attendees eat at home, and the doc
+ * says only that lunch breaks are built in.
+ */
 export const details: DetailBlock[] = [
   {
     index: '01',
     label: 'Date & Time',
     lines: [event.dateLine, event.timeLine],
+    note: 'Lunch breaks are built in; plan your own meal.',
   },
   {
     index: '02',
-    label: 'Location',
-    lines: [event.venue.name, event.venue.detail],
-    note: event.venue.note,
-    link: { label: 'Open in Maps', href: event.venue.mapsUrl },
+    label: 'Where',
+    lines: [event.format],
+    note: event.formatDetail,
   },
   {
     index: '03',
     label: 'Ticket includes',
-    /* No breakfast is served — coffee, tea and snacks run all day, lunch is
-       provided. Wording follows the client's updated agenda PDF. */
     lines: [
-      'Both full days',
-      'Lunch daily',
-      'Coffee, tea and snacks daily',
-      'All worksheets and materials',
-      'Your 2027 One-Page Strategic Plan',
+      'Both live virtual workshop days',
+      'Breakout rooms with other owners',
+      'Guided work on your 2027 One-Page Strategic Plan',
+      'Worksheets and materials, sent ahead of time',
     ],
   },
   {
     index: '04',
-    label: 'Please note',
+    label: 'Bring',
     lines: [
-      'Built for established owners — 1+ year in business.',
-      `Limited to ${event.seats} attendees.`,
+      'Your laptop and reliable internet.',
+      'Your numbers, pricing and sales.',
+      'The decisions you want help working through.',
     ],
+    note: 'Built for established owners — 1+ year in business.',
   },
 ];

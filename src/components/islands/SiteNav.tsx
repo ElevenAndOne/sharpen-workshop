@@ -219,7 +219,7 @@ export default function SiteNav({
                 SHARPEN 2027
               </span>
               <span className="mt-1 label text-white/55">
-                Fort Worth
+                Live on Zoom
               </span>
             </span>
           </a>
@@ -366,7 +366,7 @@ export default function SiteNav({
               Reserve your spot — {price}
             </a>
             <p className="mt-4 text-center label text-white/45">
-              50 seats · Jan. 28–29, 2027 · Fort Worth
+              Live on Zoom · Jan. 28–29, 2027
             </p>
           </div>
         </div>

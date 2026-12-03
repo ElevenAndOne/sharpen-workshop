@@ -7,31 +7,32 @@
  */
 import sponsorPackagePdf from '../assets/files/sharpen-2026-sponsorship-opportunities-package.pdf?url';
 
-/**
- * The 2027 agenda deck, supplied by the client. Served from our own build
- * rather than the Drive link it arrived on: a Drive URL shows a sign-in
- * wall to anyone not logged into Google, can be revoked or moved without
- * us knowing, and interrupts the page with a third-party viewer. Imported
- * so a missing file fails the build and the URL is content-hashed.
+/*
+ * The 2027 agenda deck (`src/assets/files/sharpen-2027-agenda.pdf`) is no
+ * longer linked. It describes the in-person event — the Fort Worth venue,
+ * travel, hotels, the welcome dinner, a 5 pm finish and the closing breakout
+ * sessions — all of which came off the page when SHARPEN moved to Zoom in
+ * Dec 2026. Linking it would undo that. When the client supplies a virtual
+ * edition, replace the file, import it here with `?url` (so a missing file
+ * fails the build and the URL is content-hashed) and set `links.agendaPdf`;
+ * the download buttons reappear on their own.
  */
-import agendaPdf from '../assets/files/sharpen-2027-agenda.pdf?url';
 
 export const event = {
   name: 'SHARPEN 2027',
   edition: '11th Annual',
-  city: 'Fort Worth, Texas',
   tagline: 'No B.S. Coaching for Food, Beverage & Hospitality Business Owners',
   dateLine: 'Thurs. Jan. 28 – Fri. Jan. 29, 2027',
   dateShort: 'Jan. 28–29, 2027',
-  timeLine: '9:00 am – 5:00 pm (CT) both days',
-  seats: 50,
-  venue: {
-    name: 'Meacham International Airport Conference Center',
-    detail: '3rd Floor, Fort Worth, TX',
-    note: 'Private airport conference center — floor-to-ceiling runway views.',
-    mapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Meacham+International+Airport+Conference+Center+Fort+Worth+TX',
-  },
+  timeLine: '9:00 am – 4:00 pm CST both days',
+  /**
+   * SHARPEN moved from Fort Worth to Zoom in Dec 2026 (Bridget, "Sharpen
+   * Landing Page Update", 2 Dec 2026). Every venue, travel and seat-count
+   * reference came off the page with it — the client's copy doc says not to
+   * use the old 50-seat capacity — so nothing here names a city.
+   */
+  format: 'Live on Zoom',
+  formatDetail: 'No flights to book. No trip required — take part from wherever you are.',
   /** Registration hard close. */
   registrationClosesLabel: 'Jan. 6, 2027',
   registrationClosesAt: '2027-01-06T23:59:00-06:00',
@@ -64,7 +65,9 @@ export const event = {
        a sign-off, not a clause. */
     signature: 'From the Stove to CEO\u2122',
     lines: [
-      'Fifty seats. No fluff. Nobody selling you a course from the stage.',
+      /* First sentence from the client's virtual-event copy doc, Dec 2026;
+         it replaced "Fifty seats." when the seat count came off. */
+      'Two days live on Zoom, with breakout rooms and other owners working alongside you. No fluff. Nobody selling you a course from the stage.',
       "Because there is no ONE plan for ALL food, beverage and hospitality businesses — you'll leave with yours, written down and prioritized for 2027.",
     ],
   },
@@ -103,11 +106,8 @@ export const links = {
    * See docs/ghl-checkout.md.
    */
   checkout: 'https://c.chefdeb.com/sharpen-2027-early-bird',
-  /* Four pages: the overview and pricing, both days, then Optional Events
-     with the travel, stay, non-refundable policy and Bianca's details. Its
-     prices match the tiers below, and its only contact is Bianca — so it
-     agrees with the page on both counts. */
-  agendaPdf,
+  /** Null until a virtual edition of the agenda PDF exists — see the note at the top of this file. */
+  agendaPdf: null as string | null,
   sponsorEnquiry:
     'mailto:bianca@chefdeb.com?subject=Sharpen%202027%20Sponsorship%20Inquiry',
   /**
@@ -151,8 +151,10 @@ export const links = {
 export const video = {
   src: '/video/sharpen-2026-recap.mp4',
   title: 'SHARPEN 2026',
-  /** Credited under the player, so the year is never ambiguous. */
-  context: 'Fort Worth, Texas',
+  /** Credited under the player, so the year is never ambiguous. It said
+      "Fort Worth, Texas" until SHARPEN 2027 moved to Zoom; naming the city
+      under the film would now read as this year's venue. */
+  context: "Last year's workshop",
   runtime: '2:46',
 } as const;
 
@@ -161,7 +163,6 @@ export const nav = [
   { label: 'Tickets', href: '#tickets' },
   { label: 'Agenda', href: '#agenda' },
   { label: 'Sponsors', href: '#sponsor' },
-  { label: 'Stay', href: '#stay' },
   { label: 'FAQ', href: '#faq' },
 ] as const;
 

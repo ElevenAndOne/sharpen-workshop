@@ -1,6 +1,6 @@
 # SHARPEN 2027 — landing page
 
-Landing page for **SHARPEN 2027**, Chef Deb Coaching's 11th annual two-day strategic-planning workshop for food, beverage and hospitality business owners (Jan. 28–29, 2027, Fort Worth, TX). Built by 11&1 for ShuBu Creative.
+Landing page for **SHARPEN 2027**, Chef Deb Coaching's 11th annual two-day strategic-planning workshop for food, beverage and hospitality business owners (Jan. 28–29, 2027, live on Zoom — it was in Fort Worth, TX until the client moved it online in Dec 2026; see PRODUCT.md). Built by 11&1 for ShuBu Creative.
 
 Content source of truth: the client's live page at <https://chefdeb.com/sharpen-2027/>. Design decisions are recorded in [DESIGN.md](DESIGN.md); product facts in [PRODUCT.md](PRODUCT.md).
 
@@ -25,7 +25,7 @@ npm run preview
 
 ```
 src/
-  data/          all copy, pricing, agenda, FAQ, hotels — the only place content lives
+  data/          all copy, pricing, agenda, FAQ — the only place content lives
   layouts/       Layout.astro: head, fonts, event JSON-LD, direction contract, reveal script
   components/
     layout/      Section (position:relative holder, tone, rhythm) + Container (max-width, gutters)

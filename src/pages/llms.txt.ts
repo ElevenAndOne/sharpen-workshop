@@ -45,26 +45,27 @@ export const GET: APIRoute = ({ site }) => {
   const body = `# ${event.name}
 
 > A two-day strategic planning workshop for food, beverage and hospitality
-> business owners, run by Chef Deb Coaching. ${event.dateLine}, at the
-> ${event.venue.name} in ${event.city}. ${event.seats} seats. ${priceLine}.
+> business owners, run by Chef Deb Coaching. ${event.dateLine},
+> ${event.format.toLowerCase()}, ${event.timeLine}. ${priceLine}.
 
 ${event.edition} edition. This is a working session, not a conference. The promise
 is a business that grows on purpose rather than by accident: attendees leave with a
 written, prioritised 90-day plan for steady growth and for keeping clients coming
-back. They run their own numbers in the room, against the three levers an owner
+back. They run their own numbers during the live sessions, against the three levers an owner
 already controls — price, cost and volume. No earnings figure is promised, and
 none has ever been supplied.
 
 ## Key facts
 
-- **What it is:** ${event.edition} SHARPEN, a two-day strategic planning workshop.
+- **What it is:** ${event.edition} SHARPEN, a two-day strategic planning workshop,
+  held live on Zoom with breakout rooms. It was an in-person event in Fort
+  Worth, Texas until Dec 2026; there is no venue, travel or lodging for 2027.
 - **Who it is for:** established food, beverage and hospitality business owners —
   restaurants, catering, personal chef work, bars, bakeries, hotels, private
   clubs — plus the businesses built around them, such as culinary-focused
   accounting firms, marketing agencies and food packaging companies.
 - **Dates:** ${event.dateLine}, ${event.timeLine}.
-- **Venue:** ${event.venue.name}, ${event.venue.detail}. ${event.venue.note}
-- **Capacity:** ${event.seats} seats.
+- **Format:** ${event.format}. ${event.formatDetail}
 - **Pricing:** ${priceLine}.
 - **Group offer:** ${bringAColleague.offer} — ${bringAColleague.note.toLowerCase()}.
   It is a separate product, not a code: ${bringAColleague.href}

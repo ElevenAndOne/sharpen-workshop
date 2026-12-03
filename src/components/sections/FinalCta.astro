@@ -69,13 +69,15 @@ const signature = '/brand/chef-deb-signature.png';
             client:load
           />
         </Button>
-        <Button href={links.agendaPdf} variant="quiet" class="text-white" external stack>
-          Download the full agenda (PDF)
-        </Button>
+        {links.agendaPdf && (
+          <Button href={links.agendaPdf} variant="quiet" class="text-white" external stack>
+            Download the full agenda (PDF)
+          </Button>
+        )}
       </div>
 
       <p class="label text-white/55">
-        {event.seats} seats · {event.dateShort} · Registration closes {event.registrationClosesLabel}
+        {event.format} · {event.dateShort} · Registration closes {event.registrationClosesLabel}
       </p>
     </div>
   </Container>

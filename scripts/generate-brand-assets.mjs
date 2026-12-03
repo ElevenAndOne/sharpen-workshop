@@ -209,7 +209,7 @@ async function shareCard() {
   </g>
 
   <text x="${L}" y="${dateBase}" font-family="Mulish" font-size="37" font-weight="900"
-        fill="#ffffff">Jan. 28–29, 2027 · Fort Worth, Texas</text>
+        fill="#ffffff">Jan. 28–29, 2027 · Live on Zoom</text>
 
   <text x="${L}" y="${subBase}" font-family="Mulish" font-size="25" font-weight="400"
         fill="#dcdcdc">Two days on price, cost and volume — run against your own numbers.</text>

@@ -22,6 +22,13 @@ export interface Day {
   sessions: Session[];
 }
 
+/**
+ * Times are CST. When SHARPEN moved to Zoom (Dec 2026) the schedule stayed the
+ * same except that each day's closing "Breakout with today's speaker" (4:30–5)
+ * and the break before it came out, on the client's instruction. Both days now
+ * end at 4 pm, and the session that ran into that break ends at 4, matching the
+ * client's virtual-event copy doc.
+ */
 export const days: Day[] = [
   {
     id: 'day-1',
@@ -36,14 +43,11 @@ export const days: Day[] = [
       { time: '11:00 – 11:15 am', track: null, title: 'Break', interlude: true },
       { time: '11:15 – 12:45 pm', track: 'Build', title: 'Panel: How I built my team',
         description: "Owners who've hired, fired, and rebuilt talk through what actually worked — and what they'd never do again." },
-      { time: '12:45 – 1:45 pm', track: null, title: 'Lunch', interlude: true },
+      { time: '12:45 – 1:45 pm', track: null, title: 'Lunch break', interlude: true },
       { time: '1:45 – 2:45 pm', track: 'Multiply', title: 'AI as your execution multiplier', speakerTbd: true,
         description: 'Where AI actually saves a small food, beverage or hospitality operation time — and where it quietly creates more work.' },
-      { time: '2:45 – 4:15 pm', track: 'Forecast', title: "2027 industry forecast: what's actually changing",
+      { time: '2:45 – 4:00 pm', track: 'Forecast', title: "2027 industry forecast: what's actually changing",
         description: 'Costs, labor, and client expectations heading into 2027, and what each one should change about your plan.' },
-      { time: '4:15 – 4:30 pm', track: null, title: 'Break', interlude: true },
-      { time: '4:30 – 5:00 pm', track: null, title: "Breakout with today's speaker",
-        description: 'Small-group time to take one thing from the day and apply it to your own numbers.' },
     ],
   },
   {
@@ -56,19 +60,17 @@ export const days: Day[] = [
       { time: '9:15 – 10:00 am', track: null, title: 'Q&A recap' },
       { time: '10:00 – 10:15 am', track: null, title: 'Break', interlude: true },
       { time: '10:15 – 11:15 am', track: 'Execute', title: 'The execution decision: daily huddles, rocks & accountability',
-        description: 'Set the rhythm that keeps the plan alive after you go home — who reports what, and how often.' },
+        description: 'Set the rhythm that keeps the plan alive after the workshop — who reports what, and how often.' },
       { time: '11:15 – 12:15 pm', track: 'Position', title: 'Panel: Positioning & differentiation',
         description: 'Owners in different corners of the industry on how they stopped competing on price.' },
-      { time: '12:15 – 1:15 pm', track: null, title: 'Lunch', interlude: true },
+      { time: '12:15 – 1:15 pm', track: null, title: 'Lunch break', interlude: true },
       { time: '1:15 – 2:15 pm', track: 'Position', title: 'Marketing & PR mastery', speakerTbd: true,
         description: "Getting attention you didn't pay for, and turning it into booked work." },
       { time: '2:15 – 2:30 pm', track: null, title: 'Break', interlude: true },
       { time: '2:30 – 3:30 pm', track: 'Profit', title: 'The cash decision: Power of One & profitability by design',
         description: 'Run your own numbers through the Power of One and see which single lever moves your cash the furthest.' },
-      { time: '3:30 – 4:30 pm', track: 'Profit', title: 'Bringing it together: your 2027 roadmap',
-        description: 'Finish your One-Page Strategic Plan, prioritized, with dates against it before you leave the room.' },
-      { time: '4:30 – 5:00 pm', track: null, title: "Breakout with today's speaker",
-        description: "Last chance to pressure-test your plan with someone who's done it." },
+      { time: '3:30 – 4:00 pm', track: 'Profit', title: 'Bringing it together: your 2027 roadmap',
+        description: 'Finish your One-Page Strategic Plan, prioritized, with dates against it before the workshop ends.' },
     ],
   },
 ];
@@ -80,8 +82,14 @@ export interface AddOn {
   note?: string;
 }
 
-/** Not included in the workshop ticket. RSVP required. */
+/**
+ * Not included in the workshop ticket.
+ *
+ * The welcome dinner came off in Dec 2026 with the rest of the in-person
+ * programme. Mastermind Day stays: the client's copy doc keeps it on Jan. 30
+ * for coaching clients, separate from the virtual workshop.
+ */
 export const addOns: AddOn[] = [
-  { day: 'Wed. Jan. 27', time: '6:00 pm', title: 'Welcome dinner, location TBD', note: 'Additional cost, RSVP' },
-  { day: 'Sat. Jan. 30', time: 'All day', title: 'Mastermind Day', note: 'Coaching clients only' },
+  { day: 'Sat. Jan. 30', time: 'All day', title: 'Mastermind Day',
+    note: 'Coaching clients only. Separate from the virtual workshop — eligible clients, contact Bianca.' },
 ];

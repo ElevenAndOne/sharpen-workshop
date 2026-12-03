@@ -18,7 +18,6 @@ export interface TierData {
 
 interface Props {
   tiers: TierData[];
-  seats: number;
   earlyBirdEndsAt: string;
   earlyBirdEndsLabel: string;
   registrationClosesAt: string;
@@ -27,7 +26,7 @@ interface Props {
   checkoutUrl: string;
   /** The two-seat option, named once and used for the closing line. */
   colleague: { offer: string; note: string; href: string };
-  /** "SHARPEN 2027 · Jan. 28–29, 2027 · Fort Worth" — stated on every card so
+  /** "SHARPEN 2027 · Jan. 28–29, 2027 · Live on Zoom" — stated on every card so
       the year is unmissable before the (older) checkout page loads. */
   eventDate: string;
 }
@@ -36,7 +35,6 @@ const money = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigi
 
 export default function TicketBox({
   tiers,
-  seats,
   earlyBirdEndsAt,
   earlyBirdEndsLabel,
   registrationClosesAt,
@@ -192,26 +190,20 @@ export default function TicketBox({
       {/* ---- the clock ---- */}
       <Countdown to={clockTarget} label={clockLabel} tone="dark" />
 
-      {/* ---- scarcity ----
+      {/* ---- the closing line ----
            The closing argument of the section, so it is the one line here set
            at display size — bigger than "Get your tickets" above it, which is
-           only a label. The break is forced at the period rather than left to
-           the wrapper, so the two sentences stay two beats the way the hero's
-           headline pair does. "50 seats" is the only red text on this grey
-           ground: red is already the page's accent, so the number is marked
-           without inventing a highlight treatment for it.
+           only a label. Until Dec 2026 this was a scarcity line ("Only 50
+           seats. When they're gone, they're gone."); the seat count came off
+           when SHARPEN moved to Zoom, and the client's copy doc says not to
+           use it. This sentence is the doc's own. "Two days" is the only red
+           text on this grey ground, marked the way the seat count was.
 
-           Portrait drops back to heading size, because the page's convention
-           for display type is one whole sentence per line and "When they're
-           gone, they're gone." is too long to hold that in a 375px column —
-           at 41.6px it strands a two-word fragment on a line of its own. At
-           heading size the comma break falls where it should. */}
+           Portrait drops back to heading size, so a 375px column does not
+           strand a one-word fragment on a line of its own. */}
       <div className="flex w-full flex-col items-center">
-        <p className="text-center font-display text-display font-black tracking-[-0.02em] text-ink-deep portrait:text-heading">
-          <span className="block">
-            Only <span className="text-brand">{seats} seats</span>.
-          </span>
-          <span className="block">When they&rsquo;re gone, they&rsquo;re gone.</span>
+        <p className="max-w-[22ch] text-center font-display text-display font-black tracking-[-0.02em] text-balance text-ink-deep portrait:text-heading">
+          Protect <span className="text-brand">two days</span> for the business that takes so much of your time.
         </p>
 
         <p className="mt-9 flex flex-wrap items-center justify-center gap-2.5 text-body text-slate portrait:mt-7">

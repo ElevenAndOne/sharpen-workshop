@@ -79,7 +79,7 @@ export const tiers: Tier[] = [
  */
 export const bringAColleague = {
   heading: 'The best ideas from SHARPEN rarely stay at SHARPEN.',
-  body: 'Bring your business partner or your GM. Work through it together and go home with a shared plan instead of a summary.',
+  body: 'Bring your business partner or your GM. Work through it together and finish with a shared plan instead of a summary.',
   offer: 'Two seats for $592.50',
   note: 'Second ticket half off',
   cta: 'Bring a colleague — $592.50',

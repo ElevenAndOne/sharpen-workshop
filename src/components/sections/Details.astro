@@ -5,17 +5,16 @@ import SectionHeading from '../ui/SectionHeading.astro';
 import ImageFrame from '../ui/ImageFrame.astro';
 import { details } from '../../data/details';
 /**
- * The venue is the point of this slot: the workshop sits on the third floor of
- * Meacham International Airport Conference Center, looking out over the
- * runways.
+ * The image carries the format: an owner at home, laptop open, filling in a
+ * Chef Deb worksheet. Until Dec 2026 this slot held the Meacham conference
+ * center in Fort Worth; that came off when SHARPEN moved to Zoom.
  *
- * The frame is taller than the photograph is wide, so the crop is steered onto
- * the glass tower and the building's name plate. That also means cover-crop
- * scales the shot by height — it paints roughly 75vw wide and is clipped — so
- * `sizes` below describes that width, not the 40vw box. Declare the box and
- * the browser picks a candidate too small and upscales it.
+ * The frame is taller than the photograph is wide, so cover-crop scales the
+ * shot by height — it paints roughly 75vw wide and is clipped — so `sizes`
+ * below describes that width, not the 40vw box. Declare the box and the
+ * browser picks a candidate too small and upscales it.
  */
-import venue from '../../assets/images/meacham-international-airport-conference-center.png';
+import worksheet from '../../assets/images/worksheet-closeup.jpg';
 ---
 
 <Section id="details" tone="gray" spacing="lg">
@@ -24,7 +23,7 @@ import venue from '../../assets/images/meacham-international-airport-conference-
       class="grid grid-cols-[1.15fr_0.85fr] items-stretch gap-20 tablet:gap-12 landscape:grid-cols-1 landscape:gap-10"
     >
       <div>
-        <SectionHeading class="reveal" data-reveal>Everything you need to plan the trip.</SectionHeading>
+        <SectionHeading class="reveal" data-reveal>Everything you need to plan your two days.</SectionHeading>
 
         <div
           class="mt-12 grid grid-cols-2 gap-5 landscape:mt-10 portrait:mt-8 portrait:grid-cols-1"
@@ -70,10 +69,10 @@ import venue from '../../assets/images/meacham-international-airport-conference-
       >
         <ImageFrame
           fill
-          image={venue}
-          alt="The exterior of Meacham International Airport Conference Center in Fort Worth — a glass and steel building under a blue sky, with a light aircraft overhead."
+          image={worksheet}
+          alt="An owner working from home with a laptop open, pen in hand, filling in a Chef Deb worksheet."
           sizes="(width <= 1023px) 100vw, 75vw"
-          position="57% 50%"
+          position="55% 50%"
         />
       </div>
     </div>

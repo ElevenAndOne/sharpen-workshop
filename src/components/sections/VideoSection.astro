@@ -21,7 +21,7 @@ const initialEarly = Date.now() < new Date(event.earlyBirdEndsAt).getTime();
 const poster = posterSrc;
 
 const points = [
-  ['Fifty owners', 'One room, two full days.'],
+  ['Live on Zoom', 'Two full days, with breakout rooms.'],
   ['Every session', 'Ends in something written down.'],
   ['You leave with', 'A One-Page Strategic Plan for 2027.'],
 ];
@@ -33,7 +33,7 @@ const points = [
       class="grid grid-cols-[0.95fr_1.05fr] items-center gap-20 tablet:gap-12 landscape:grid-cols-1 landscape:gap-12"
     >
       <div class="reveal flex flex-col gap-10 landscape:gap-8" data-reveal>
-        <SectionHeading tone="light">Here's what you're walking into.</SectionHeading>
+        <SectionHeading tone="light">Here's what you're signing up for.</SectionHeading>
 
         <p class="max-w-[52ch] text-body text-white/75">{event.hero.lines[1]}</p>
 
