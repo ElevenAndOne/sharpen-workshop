@@ -71,41 +71,20 @@ export const event = {
       "Because there is no ONE plan for ALL food, beverage and hospitality businesses — you'll leave with yours, written down and prioritized for 2027.",
     ],
   },
-  /** Early Bird window. Regular opens the morning after it closes. */
-  earlyBirdEndsLabel: 'Nov. 30',
-  earlyBirdEndsAt: '2026-11-30T23:59:00-06:00',
-  regularOpensLabel: 'Dec. 1, 2026',
 } as const;
 
 export const links = {
   /**
-   * Priority #1 from the brief — the general "buy" URL. Used by the announcement
-   * ticker, hero, video band, footer, final CTA, the JSON-LD offer and llms.txt.
-   * TicketBox does NOT use it; each tier carries its own link (see tickets.ts).
+   * Priority #1 from the brief: the general "buy" URL. Used by the announcement
+   * ticker, hero, video band, nav, footer, final CTA, the JSON-LD offer and
+   * llms.txt. A GoHighLevel funnel page on the client's own `c.chefdeb.com`
+   * (GHL replaced Thrivecart in Sept 2026 so a purchase creates a CRM contact).
    *
-   * Now a GoHighLevel funnel page on the client's own `c.chefdeb.com`,
-   * replacing Thrivecart. The client asked for this on 10 Sept 2026:
-   * Thrivecart takes the money but leaves no contact record, and GHL creates
-   * the contact on purchase, which is what makes tags, the registrant list and
-   * the reminder sequence possible. These replaced the interim
-   * `link.fastpaydirect.com` payment links in Sept 2026 — same products and
-   * prices, but branded and on the client's domain.
-   *
-   * This points at **Early Bird**, which is correct until Nov. 30, 2026 and
-   * wrong on Dec. 1. These are static CTAs baked at build time, so unlike
-   * PriceTag and TicketBox they cannot flip themselves. Two things must happen
-   * before Dec. 1, and neither is optional:
-   *
-   *   1. Unpublish or gate the Early Bird funnel step in GHL, so that after
-   *      Nov. 30 it stops taking money instead of quietly selling a $495 seat
-   *      for $395. Fail closed, not open.
-   *   2. Swap this line to the Regular page, or replace both with one checkout
-   *      page that offers whichever tier is open — which is what the client
-   *      originally described in their Loom, and the better end state.
-   *
-   * See docs/ghl-checkout.md.
+   * Points at Regular. It pointed at the Early Bird page until Dec 2026, a
+   * week past that offer's Nov. 30 close; Early Bird is now gone from the
+   * page altogether. See docs/ghl-checkout.md.
    */
-  checkout: 'https://c.chefdeb.com/sharpen-2027-early-bird',
+  checkout: 'https://c.chefdeb.com/sharpen-2027-regular',
   /** Null until a virtual edition of the agenda PDF exists — see the note at the top of this file. */
   agendaPdf: null as string | null,
   sponsorEnquiry:

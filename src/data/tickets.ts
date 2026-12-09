@@ -3,63 +3,35 @@ import { event } from './site';
 export interface Tier {
   id: string;
   name: string;
-  badge?: string;
-  priceWas?: number;
   price: number;
-  /**
-   * Per-tier checkout URL; falls back to the shared one when absent.
-   *
-   * Both tiers now carry their own GoHighLevel funnel page on `c.chefdeb.com`,
-   * which is what makes the Dec. 1 switchover safe here: TicketBox is a client
-   * island, so it picks the tier for the visitor's own date and sends them to
-   * that tier's page. The shared `links.checkout` cannot do that — see the
-   * note on it in site.ts.
-   */
+  /** Per-tier checkout URL; falls back to `links.checkout` when absent. */
   href?: string;
-  /**
-   * An optional second CTA on the same card. Early Bird carries the two-seat
-   * Bring a Colleague option here, so the choice between one seat and two is
-   * made at the point of buying rather than in a separate section.
-   */
-  secondary?: { cta: string; href: string; note: string };
-  /** Not sellable until Early Bird closes — the card renders locked. */
-  opensAfterEarlyBird?: boolean;
-  /** Shown in place of the CTA while the tier is locked. */
-  opensLabel?: string;
   window: string;
   cta: string;
   featured: boolean;
 }
 
+/**
+ * One tier. Early Bird ($395) closed on Nov. 30, 2026 and was taken off the
+ * page entirely in Dec 2026 (card, countdown, price switch and the link to
+ * its GoHighLevel funnel page) so nothing can send a buyer to a closed
+ * offer. The virtual-format pricing ($295 / 3 x $105, still awaiting client
+ * confirmation) replaces this once its GHL products exist.
+ */
 export const tiers: Tier[] = [
-  {
-    id: 'early-bird',
-    name: 'Early Bird',
-    badge: 'Save $100',
-    priceWas: 495,
-    price: 395,
-    href: 'https://c.chefdeb.com/sharpen-2027-early-bird',
-    secondary: {
-      cta: 'Bring a colleague — $592.50',
-      href: 'https://c.chefdeb.com/sharpen-2027-bring-a-colleague',
-      note: 'Two seats. Second one half price.',
-    },
-    window: `Through ${event.earlyBirdEndsLabel}`,
-    cta: 'Claim Early Bird — $395',
-    featured: true,
-  },
   {
     id: 'regular',
     name: 'Regular',
     price: 495,
     href: 'https://c.chefdeb.com/sharpen-2027-regular',
-    opensAfterEarlyBird: true,
-    opensLabel: `Opens ${event.regularOpensLabel}`,
     window: `Registration closes ${event.registrationClosesLabel}`,
     cta: 'Register — $495',
     featured: false,
   },
 ];
+
+/** The price every static CTA quotes. */
+export const ticketPrice = tiers[0].price;
 
 /**
  * Section 5 — Bring a Colleague.

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useHasPassed } from '../../lib/useCountdown';
 
 export interface NavItem {
   label: string;
@@ -12,10 +11,7 @@ interface Props {
   homeHref: string;
   textHref: string;
   logoSrc: string;
-  earlyPrice: number;
-  regularPrice: number;
-  earlyBirdEndsAt: string;
-  initialEarly: boolean;
+  price: number;
 }
 
 /** Matches the `landscape` breakpoint (<= 1023px) where the drawer takes over. */
@@ -27,13 +23,9 @@ export default function SiteNav({
   homeHref,
   textHref,
   logoSrc,
-  earlyPrice,
-  regularPrice,
-  earlyBirdEndsAt,
-  initialEarly,
+  price: ticketPrice,
 }: Props) {
-  const passed = useHasPassed(earlyBirdEndsAt);
-  const price = `$${(passed === null ? initialEarly : !passed) ? earlyPrice : regularPrice}`;
+  const price = `$${ticketPrice}`;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);

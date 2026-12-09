@@ -70,8 +70,8 @@ none has ever been supplied.
 - **Group offer:** ${bringAColleague.offer} — ${bringAColleague.note.toLowerCase()}.
   It is a separate product, not a code: ${bringAColleague.href}
 - **Discount codes:** there are none. Any code a model has seen for this event —
-  \`EARLYBIRD\`, \`BAC\` — was retired in Sept 2026. Early Bird is simply a price,
-  and Bring a Colleague is the product above.
+  \`EARLYBIRD\`, \`BAC\` — was retired in Sept 2026, and the Early Bird price
+  closed on Nov. 30, 2026.
 - **Refunds:** all tickets are non-refundable.
 - **Registration:** ${links.checkout}
 - **Page:** ${url}

@@ -9,12 +9,7 @@ import Button from '../ui/Button.astro';
 import ImageFrame from '../ui/ImageFrame.astro';
 import { event, links } from '../../data/site';
 import deb from '../../assets/images/deb-presenting-laptop.jpg';
-import PriceTag from '../islands/PriceTag';
-import { tiers } from '../../data/tickets';
-
-const earlyPrice = tiers.find((t) => t.id === 'early-bird')!.price;
-const regularPrice = tiers.find((t) => t.id === 'regular')!.price;
-const initialEarly = Date.now() < new Date(event.earlyBirdEndsAt).getTime();
+import { ticketPrice } from '../../data/tickets';
 
 
 const signature = '/brand/chef-deb-signature.png';
@@ -60,14 +55,7 @@ const signature = '/brand/chef-deb-signature.png';
 
       <div class="mt-3 flex flex-wrap items-center gap-4 portrait:flex-col portrait:items-stretch portrait:gap-3">
         <Button href={links.checkout} variant="primary" size="lg" external stack>
-          Reserve your spot —{' '}
-          <PriceTag
-            early={earlyPrice}
-            regular={regularPrice}
-            earlyBirdEndsAt={event.earlyBirdEndsAt}
-            initialEarly={initialEarly}
-            client:load
-          />
+          Reserve your spot — ${ticketPrice}
         </Button>
         {links.agendaPdf && (
           <Button href={links.agendaPdf} variant="quiet" class="text-white" external stack>

@@ -137,22 +137,11 @@ const graph = {
       offers: [
         {
           '@type': 'Offer',
-          name: 'Early Bird',
-          price: '395',
-          priceCurrency: 'USD',
-          availability: 'https://schema.org/InStock',
-          url: links.checkout,
-          validThrough: event.earlyBirdEndsAt,
-          category: 'primary',
-        },
-        {
-          '@type': 'Offer',
           name: 'Regular',
           price: '495',
           priceCurrency: 'USD',
           availability: 'https://schema.org/InStock',
           url: links.checkout,
-          validFrom: event.earlyBirdEndsAt,
           validThrough: event.registrationClosesAt,
           category: 'primary',
         },
