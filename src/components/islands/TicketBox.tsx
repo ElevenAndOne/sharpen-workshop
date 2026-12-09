@@ -16,8 +16,6 @@ interface Props {
   registrationClosesLabel: string;
   /** Used by any tier that doesn't carry its own checkout URL. */
   checkoutUrl: string;
-  /** The two-seat option, named once and used for the closing line. */
-  colleague: { offer: string; note: string; href: string };
   /** "SHARPEN 2027 · Jan. 28–29, 2027 · Live on Zoom" — stated on every card so
       the year is unmissable before the (older) checkout page loads. */
   eventDate: string;
@@ -30,7 +28,6 @@ export default function TicketBox({
   registrationClosesAt,
   registrationClosesLabel,
   checkoutUrl,
-  colleague,
   eventDate,
 }: Props) {
   /* Early Bird and its date-driven switchover were removed in Dec 2026; the
@@ -110,18 +107,6 @@ export default function TicketBox({
           Protect <span className="text-brand">two days</span> for the business that takes so much of your time.
         </p>
 
-        <p className="mt-9 flex flex-wrap items-center justify-center gap-2.5 text-body text-slate portrait:mt-7">
-          Bringing someone?
-          <a
-            href={colleague.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline decoration-brand decoration-2 underline-offset-4 hover:text-ink-deep"
-          >
-            {colleague.offer}
-          </a>
-          <span className="text-slate-soft">— {colleague.note.toLowerCase()}.</span>
-        </p>
       </div>
     </div>
   );

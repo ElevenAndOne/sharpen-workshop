@@ -34,8 +34,10 @@ export const event = {
   format: 'Live on Zoom',
   formatDetail: 'No flights to book. No trip required — take part from wherever you are.',
   /** Registration hard close. */
-  registrationClosesLabel: 'Jan. 6, 2027',
-  registrationClosesAt: '2027-01-06T23:59:00-06:00',
+  /* Moved from Jan. 6 to Jan. 27, the day before the workshop, on the
+     client's instruction (Bridget, 9 Dec 2026). */
+  registrationClosesLabel: 'Jan. 27, 2027',
+  registrationClosesAt: '2027-01-27T23:59:00-06:00',
   /**
    * Hero copy. The headline pair leads; the subhead names the audience. The
    * `lines` below still match chefdeb.com/sharpen-2027/ verbatim; `heading`

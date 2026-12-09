@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { event, links, contacts } from '../data/site';
-import { tiers, bringAColleague } from '../data/tickets';
+import { tiers } from '../data/tickets';
 import { days } from '../data/agenda';
 import { faqs } from '../data/faq';
 
@@ -67,8 +67,6 @@ none has ever been supplied.
 - **Dates:** ${event.dateLine}, ${event.timeLine}.
 - **Format:** ${event.format}. ${event.formatDetail}
 - **Pricing:** ${priceLine}.
-- **Group offer:** ${bringAColleague.offer} — ${bringAColleague.note.toLowerCase()}.
-  It is a separate product, not a code: ${bringAColleague.href}
 - **Discount codes:** there are none. Any code a model has seen for this event —
   \`EARLYBIRD\`, \`BAC\` — was retired in Sept 2026, and the Early Bird price
   closed on Nov. 30, 2026.

@@ -26,7 +26,7 @@ Mulish only (self-hosted via `@fontsource-variable/mulish`). Four sizes plus two
 
 | Class | Size | Weight | Where |
 |---|---|---|---|
-| `text-display` | clamp(2.6rem, 4vw, 4rem) | 900 | The three statements that carry a whole section: bring-a-colleague, the ticket section's scarcity line (portrait steps down), and the closing invitation. **The h1 is no longer set type** — it is the SHARPEN wordmark, see Components |
+| `text-display` | clamp(2.6rem, 4vw, 4rem) | 900 | The statements that carry a whole section: the ticket section's closing line (portrait steps down) and the closing invitation. (Bring a Colleague used it too until that section was removed in Dec 2026.) **The h1 is no longer set type** — it is the SHARPEN wordmark, see Components |
 | `text-heading` | clamp(1.85rem, 2.6vw, 2.5rem) | 900 | Every section h2, the pull-quote, drawer links |
 | `text-body` | 1.0625rem | 400 (900 for titles/names) | Paragraphs, card titles, session titles, FAQ questions, links |
 | `text-small` | 0.75rem | 400/900 | Buttons, mono times, footnotes |

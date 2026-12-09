@@ -39,13 +39,13 @@ src/
 Every section is `<Section><Container>…</Container></Section>`. Anything decorative or full-bleed (a photograph, a scrim) sits **between** the two.
 
 ### Things that change on their own
-- **Countdown** runs to the registration close (Jan. 6, 2027). Early Bird ($395, closed Nov. 30, 2026) and its date-driven switchover were removed from the code in Dec 2026; Regular at $495 is the only tier, and every CTA reads `ticketPrice` from `src/data/tickets.ts`.
+- **Countdown** runs to the registration close (Jan. 27, 2027, moved from Jan. 6 on 9 Dec 2026). Early Bird ($395, closed Nov. 30, 2026) and its date-driven switchover were removed from the code in Dec 2026; Regular at $495 is the only tier, and every CTA reads `ticketPrice` from `src/data/tickets.ts`.
 
 ### Things waiting on the client
 - 2026 room photography (the hero uses a 2024 SHARPEN photo carrying a photographer credit — confirm rights)
 - ~~**DNS.**~~ Settled. `sharpen.chefdeb.com` resolves as of 14 Sept 2026 — CNAME to Vercel — and serves this build over HTTPS. It had returned NXDOMAIN through 11 Sept. Checkout never depended on it: the GHL funnel domain `c.chefdeb.com` was already live.
 - **The Early Bird funnel page in GHL.** Nothing on this site links to it any more, but it should still be unpublished in GHL so it cannot sell a $495 seat for $395 to anyone holding the old URL. See [docs/ghl-checkout.md](docs/ghl-checkout.md).
-- **Virtual-format pricing.** The client's copy doc proposes $295 in full or 3 × $105, pending confirmation. It needs new GHL products before the page can change.
+- **Virtual-format pricing.** Confirmed 9 Dec 2026: $295 paid in full, or 2 monthly payments of $155 (not the copy doc's 3 × $105). The client wants the page kept at $495 until GHL checkout charges the new prices, so the GHL products come first. Bridget sends the GHL login code on request.
 - **What happens to `chefdeb.com/sharpen-2027/`.** That WordPress page is live and carries the same content. Once this build is published, two URLs will compete for the same searches. Whoever owns the decision needs to pick one: either retire the WordPress page and 301 it here, or leave it as the primary and have this page canonicalise to it. Until that is settled this page self-canonicalises, which is the right default for the page that is going live but is not a substitute for the decision.
 
 ## SEO and share metadata
@@ -69,8 +69,8 @@ Checkout moved off Thrivecart and onto **GoHighLevel** — the client's decision
 |---|---|---|
 | Early Bird (closed Nov. 30, no longer linked) | $395 | `https://c.chefdeb.com/sharpen-2027-early-bird` |
 | Regular | $495 | `https://c.chefdeb.com/sharpen-2027-regular` |
-| Bring a Colleague (2 seats) | $592.50 | `https://c.chefdeb.com/sharpen-2027-bring-a-colleague` |
+| Bring a Colleague (2 seats; removed from the page 9 Dec 2026) | $592.50 | `https://c.chefdeb.com/sharpen-2027-bring-a-colleague` |
 
 The static CTAs — announcement bar, hero, video band, footer, final CTA, JSON-LD, llms.txt — all read `links.checkout` in `src/data/site.ts`, which points at Regular. `TicketBox` uses the tier's own URL in `src/data/tickets.ts`. [docs/ghl-checkout.md](docs/ghl-checkout.md) has the account details, what exists and what is left.
 
-There is **no discount code** on this site. `BAC` — second ticket half off — was retired on 11 Sept 2026 in favour of a two-seat product at $592.50, because GoHighLevel coupons discount the whole order and a 50% code would have halved both tickets rather than the second one. It shows in the Bring a Colleague section and under the ticket box.
+There is **no discount code** on this site. `BAC` — second ticket half off — was retired on 11 Sept 2026 in favour of a two-seat product at $592.50, because GoHighLevel coupons discount the whole order and a 50% code would have halved both tickets rather than the second one. The client had that product taken off the page on 9 Dec 2026; nothing links to it now.
