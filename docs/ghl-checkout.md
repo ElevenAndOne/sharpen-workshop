@@ -4,6 +4,36 @@ The client is moving ticket checkout off Thrivecart and onto **GoHighLevel** (GH
 This document records why, what exists in the GHL account today, and exactly what
 is left to do. It is the reference for whoever finishes the migration.
 
+## Current state (10 Dec 2026): virtual pricing
+
+SHARPEN 2027 moved to a live virtual event on Zoom in Dec 2026 and the client
+repriced it. Bridget (ShuBu) set up two new GHL **payment links** on 9 Dec 2026, and
+the site has pointed at them since 10 Dec:
+
+| Tier | Checkout shows | URL |
+|---|---|---|
+| Pay in full | "SHARPEN 2027 Regular Ticket", $295.00 one-time | `https://link.fastpaydirect.com/payment-link/6b0dcb70906a8b62055db19a` |
+| Payment plan | "SHARPEN 2027 2 Payment Plan", $155.00 / month | `https://link.fastpaydirect.com/payment-link/6b0dcbec21a48a3872d2aa1b` |
+
+`links.checkout` (every static CTA) points at the pay-in-full link; the payment plan
+is linked from its own ticket card only.
+
+On 10 Dec 2026 all three funnel pages below (`sharpen-2027-early-bird`, `-regular`,
+`-bring-a-colleague`) returned **404**, as did the `c.chefdeb.com` root. Nothing on
+the site links to them.
+
+Still to confirm in GHL:
+
+- **The plan stops after 2 payments.** The checkout says "$155.00 / month" and "You
+  can always cancel your subscription", with no visible payment count.
+- **When the plan closes.** Registration closes Jan. 27, 2027, so a late sign-up's
+  second payment lands after the Jan. 28–29 event; the copy doc's unconfirmed terms
+  say payment must be complete before attending.
+- **The pay-in-full product name.** It still reads "Regular Ticket" at checkout.
+- **Live mode** on both links.
+
+Everything below is the Sept–Nov 2026 history.
+
 No credentials live in this file or anywhere else in this repository. Logins are in
 the ClickUp task; discount codes are covered under "Coupons" below.
 

@@ -4,6 +4,7 @@ export interface TierData {
   id: string;
   name: string;
   price: number;
+  priceSuffix?: string;
   href?: string;
   window: string;
   cta: string;
@@ -66,6 +67,11 @@ export default function TicketBox({
 
             <div className="mt-7 flex items-end gap-4">
               <span className="font-display text-price font-black">{money(tier.price)}</span>
+              {tier.priceSuffix && (
+                <span className={['mb-2 text-body', tier.featured ? 'text-white/80' : 'text-slate'].join(' ')}>
+                  {tier.priceSuffix}
+                </span>
+              )}
             </div>
 
             <p className={['label mt-5', tier.featured ? 'text-white/60' : 'text-slate'].join(' ')}>{tier.window}</p>

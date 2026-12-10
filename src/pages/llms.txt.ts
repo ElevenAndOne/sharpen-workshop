@@ -23,8 +23,8 @@ export const GET: APIRoute = ({ site }) => {
   /* Windows carry month names, so they are quoted as written rather than
      lower-cased into "through nov. 30". */
   const priceLine = tiers
-    .map((t) => `$${t.price} ${t.name} (${t.window})`)
-    .join(', ');
+    .map((t) => `$${t.price}${t.priceSuffix ? ` ${t.priceSuffix}` : ''} (${t.name.toLowerCase()})`)
+    .join(', or ');
 
   const agenda = days
     .map((d) => {

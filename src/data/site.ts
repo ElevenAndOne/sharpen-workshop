@@ -82,11 +82,12 @@ export const links = {
    * llms.txt. A GoHighLevel funnel page on the client's own `c.chefdeb.com`
    * (GHL replaced Thrivecart in Sept 2026 so a purchase creates a CRM contact).
    *
-   * Points at Regular. It pointed at the Early Bird page until Dec 2026, a
-   * week past that offer's Nov. 30 close; Early Bird is now gone from the
-   * page altogether. See docs/ghl-checkout.md.
+   * Points at the $295 pay-in-full payment link (10 Dec 2026). Before that it
+   * pointed at the $495 Regular funnel page, and before that at Early Bird.
+   * The 2-payment plan has its own link, on its ticket card only. See
+   * src/data/tickets.ts and docs/ghl-checkout.md.
    */
-  checkout: 'https://c.chefdeb.com/sharpen-2027-regular',
+  checkout: 'https://link.fastpaydirect.com/payment-link/6b0dcb70906a8b62055db19a',
   /** Null until a virtual edition of the agenda PDF exists — see the note at the top of this file. */
   agendaPdf: null as string | null,
   sponsorEnquiry:
