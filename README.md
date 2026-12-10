@@ -44,7 +44,7 @@ Every section is `<Section><Container>…</Container></Section>`. Anything decor
 ### Things waiting on the client
 - 2026 room photography (the hero uses a 2024 SHARPEN photo carrying a photographer credit — confirm rights)
 - ~~**DNS.**~~ Settled. `sharpen.chefdeb.com` resolves as of 14 Sept 2026 — CNAME to Vercel — and serves this build over HTTPS. It had returned NXDOMAIN through 11 Sept. Checkout never depended on it: the GHL funnel domain `c.chefdeb.com` was already live.
-- **The payment plan's 2-payment limit.** The $155 link checks out as "$155.00 / month" with "You can always cancel your subscription"; confirm in GHL that the price stops after 2 payments, and whether the plan should close early enough for the second payment to land before the event. See [docs/ghl-checkout.md](docs/ghl-checkout.md).
+- **When the payment plan closes.** It is set to exactly 2 payments of $155 (checked in GHL on 10 Dec 2026), but it stays open until registration closes on Jan. 27, so a late sign-up's second payment lands after the event. The client decides whether it closes earlier. See [docs/ghl-checkout.md](docs/ghl-checkout.md).
 - **What happens to `chefdeb.com/sharpen-2027/`.** That WordPress page is live and carries the same content. Once this build is published, two URLs will compete for the same searches. Whoever owns the decision needs to pick one: either retire the WordPress page and 301 it here, or leave it as the primary and have this page canonicalise to it. Until that is settled this page self-canonicalises, which is the right default for the page that is going live but is not a substitute for the decision.
 
 ## SEO and share metadata

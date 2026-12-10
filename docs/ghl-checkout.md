@@ -7,30 +7,42 @@ is left to do. It is the reference for whoever finishes the migration.
 ## Current state (10 Dec 2026): virtual pricing
 
 SHARPEN 2027 moved to a live virtual event on Zoom in Dec 2026 and the client
-repriced it. Bridget (ShuBu) set up two new GHL **payment links** on 9 Dec 2026, and
-the site has pointed at them since 10 Dec:
+repriced it. Bridget (ShuBu) set up two GHL **payment links** on 9 Dec 2026 by
+re-using two existing products, and the site has pointed at them since 10 Dec:
 
-| Tier | Checkout shows | URL |
-|---|---|---|
-| Pay in full | "SHARPEN 2027 Regular Ticket", $295.00 one-time | `https://link.fastpaydirect.com/payment-link/6b0dcb70906a8b62055db19a` |
-| Payment plan | "SHARPEN 2027 2 Payment Plan", $155.00 / month | `https://link.fastpaydirect.com/payment-link/6b0dcbec21a48a3872d2aa1b` |
+| Tier | Checkout shows | Product / price ID | URL |
+|---|---|---|---|
+| Pay in full | "SHARPEN 2027 Virtual Workshop — Paid in Full", $295.00 one-time | `6aa402376c4d00c40d64c4e6` / `6aa402376c4d00c40d64c4ee` | `https://link.fastpaydirect.com/payment-link/6b0dcb70906a8b62055db19a` |
+| Payment plan | "SHARPEN 2027 Virtual Workshop — 2 Monthly Payments of $155", $155.00 today, $155 one month later, $310 total | `6aa41b58c06be4cc653e2e11` / `6aa41b58c06be4cc653e2e19` | `https://link.fastpaydirect.com/payment-link/6b0dcbec21a48a3872d2aa1b` |
+
+The first product was the $495 Regular Ticket and the second the $592.50 Bring a
+Colleague product; both were repriced in place. The plan's price has **Number of
+Payments = 2**, no trial and no setup fee. The product names and descriptions were
+set on 10 Dec 2026 so checkout says what is being bought, and the plan's
+description states both charges and that billing then stops.
+
+Checked on 10 Dec 2026, in GHL and logged out: both links are active, in **Live**
+mode (confirmed on the Stripe card form, since GHL's recurring-link editor shows no
+Live/Test switch), coupon field off.
 
 `links.checkout` (every static CTA) points at the pay-in-full link; the payment plan
 is linked from its own ticket card only.
 
-On 10 Dec 2026 all three funnel pages below (`sharpen-2027-early-bird`, `-regular`,
-`-bring-a-colleague`) returned **404**, as did the `c.chefdeb.com` root. Nothing on
-the site links to them.
+Old links, none linked from the site:
 
-Still to confirm in GHL:
+- Funnel pages `c.chefdeb.com/sharpen-2027-early-bird`, `-regular` and
+  `-bring-a-colleague` return **404**, as does the `c.chefdeb.com` root.
+- September payment links: Early Bird `6aa40b69e9a073174b3b5cbc` is **inactive**.
+  Regular `6aa40cbce9a073174b3b5cbf` and Bring a Colleague
+  `6aa41bd8ceb12d9fc1a8c588` are still active, but because their products were
+  repriced they now sell the $295 ticket and the 2 × $155 plan, respectively. They
+  were left on so any old link still in circulation charges the right price.
 
-- **The plan stops after 2 payments.** The checkout says "$155.00 / month" and "You
-  can always cancel your subscription", with no visible payment count.
-- **When the plan closes.** Registration closes Jan. 27, 2027, so a late sign-up's
-  second payment lands after the Jan. 28–29 event; the copy doc's unconfirmed terms
-  say payment must be complete before attending.
-- **The pay-in-full product name.** It still reads "Regular Ticket" at checkout.
-- **Live mode** on both links.
+Open decision: **when the payment plan closes.** Registration closes Jan. 27, 2027,
+so anyone on the plan who signs up after about Dec. 28 pays the second $155 after
+the Jan. 28–29 event. The copy doc's unconfirmed terms say payment must be complete
+before attending. If the client wants a cutoff, deactivate the plan's link on that
+date and take the payment-plan card out of `src/data/tickets.ts`.
 
 Everything below is the Sept–Nov 2026 history.
 
